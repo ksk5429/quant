@@ -4,6 +4,7 @@
 
 **K-Fish** is a swarm intelligence prediction engine for prediction markets. It uses multiple LLM agents ("Fish") organized in a swarm to analyze markets, detect cross-market correlations, and produce calibrated probability estimates.
 
+**State:** historical code, last changed 13 April 2026. See `README.md` for where later work lives.
 **Human Lead:** Kyeong Sun Kim (KSK)
 **AI System:** Claude Code (Opus 4.6)
 **Development Mode:** Vibe coding with structured human-AI collaboration
@@ -67,9 +68,11 @@ python -m src.markets.history --limit 2500 --min-volume 5000
 7. **Quarter-Kelly sizing** — No confidence multiplier (removed as unjustified by Kelly theory)
 8. **Zero-cost CLI mode** — `claude -p` via Max subscription, $0 per prediction
 
-## Current Baseline (v4 retrodiction, 30 markets)
+## Baseline (retrodiction, 200 markets, 13 April 2026)
 
-- Brier: 0.206 (N=200) — BSS +17.6% vs random, does not yet beat crowd (0.084)
+- Brier: 0.206 (N=200) — BSS +17.6% vs always answering 50%, does not yet beat crowd (0.084)
+- The README lists 0.2026 for 200 markets, the score before extremization; 0.206 is most likely the score after it
+- 0.084 is Polymarket's own statistic for its resolved markets, not a score on these 200
 - Accuracy: 69.0% (138/200 correct)
 - Best Fish: contrarian (0.199), inside_view (0.206), premortem (0.207)
 - 200-market retrodiction COMPLETE — calibrator trained on 200 samples
