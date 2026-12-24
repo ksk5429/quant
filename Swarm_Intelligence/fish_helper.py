@@ -50,7 +50,8 @@ def cmd_list(args):
     print("-" * 95)
     for i, m in enumerate(markets, 1):
         q = m["question"][:55]
-        print(f"{i:<4} {q:<55} {m['yes_price']:>6.3f} ${m['volume']:>10,.0f} {Path(MARKET_DATA / f'market_{m[\"id\"][:12]}.json').name}")
+        name = f"market_{m['id'][:12]}.json"
+        print(f"{i:<4} {q:<55} {m['yes_price']:>6.3f} ${m['volume']:>10,.0f} {name}")
 
     # Show analysis status
     print(f"\n--- Analysis Status ---")
