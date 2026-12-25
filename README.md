@@ -19,7 +19,7 @@
 |---|---|
 | Stage | Overview page plus the first K-Fish engine (v4 and v5). Last code change here: 13 April 2026, apart from the repair of a syntax error in `Swarm_Intelligence/fish_helper.py` on 25 December 2026. |
 | Works today | 119 of the 120 old unit tests pass on Python 3.12. The other one needs the package `netcal`, which `pyproject.toml` does not list. |
-| Does not work | `pip install -e .`, which [the old manual](docs/USER_MANUAL.md) asks for: `pyproject.toml` names a build backend that does not exist. Live orders: Polymarket has archived the client library that the engine uses, `py-clob-client`, as no longer functional. |
+| Does not work | `pip install -e .`, which [the old manual](docs/USER_MANUAL.md) asks for: `pyproject.toml` names a build backend that does not exist. The demo with an API key: the engine sends a temperature, which version 2 of the `anthropic` package refuses, so every agent fails and the swarm reports 0.5 (tested against a stand-in, without network). Live orders: Polymarket has archived the client library that the engine uses, `py-clob-client`, as no longer functional. |
 | Last checked | 25 Dec 2026, by an AI agent (unit tests without network, all links). It did not run the market scanner, any model call or any trading code. No person has checked this. |
 
 ## Where everything lives now
